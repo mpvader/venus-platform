@@ -230,6 +230,7 @@ VrmTunnelSetup::VrmTunnelSetup(VeQItem *pltService, VeQItemSettings *settings,
 	// NOTE: The venus-access service actually starts the remote tunnel in case
 	// remote support is enabled, hence that doesn't need to be done here.
 	mVrmPortal = settings->root()->itemGetOrCreate("Settings/Network/VrmPortal");
+	mVncEnabled = settings->root()->itemGetOrCreate("Settings/System/VncLocal");
 	mVrmPortal->getValueAndChanges(this, &VrmTunnelSetup::checkVrmTunnel);
 
 	Application *app = qobject_cast<Application *>(qApp);
@@ -238,7 +239,6 @@ VrmTunnelSetup::VrmTunnelSetup(VeQItem *pltService, VeQItemSettings *settings,
 
 	// Even if gui-v1 is running, it only needs a tunnel when also VNC is anabled and
 	// Full VRM portal access.
-	mVncEnabled = settings->root()->itemGetOrCreate("Settings/System/VncLocal");
 	mVncEnabled->getValueAndChanges(this, &VrmTunnelSetup::checkVrmTunnel);
 
 	// Look for EV chargers
